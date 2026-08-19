@@ -1,0 +1,696 @@
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #f5f6f8;
+    color: #222;
+}
+
+
+/* =========================
+   APP
+========================= */
+
+.app {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+
+    background: #1f2937;
+    color: #fff;
+
+    padding: 20px 12px;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+
+    padding: 12px 14px;
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   MENU
+========================= */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+
+/* Menu section */
+
+.menu-section {
+    margin-top: 20px;
+}
+
+
+/* Section title */
+
+.menu-title {
+    padding: 8px 14px;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    color: #9ca3af;
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* Menu item */
+
+.menu-item {
+    display: block;
+
+    padding: 11px 14px;
+
+    color: #d1d5db;
+    text-decoration: none;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease;
+}
+
+
+/* Hover */
+
+.menu-item:hover {
+    background: #374151;
+    color: #fff;
+}
+
+
+/* Active */
+
+.menu-item.active {
+    background: #4b5563;
+    color: #fff;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.main {
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 30px;
+
+    background: #fff;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+
+.header h1 {
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+
+/* =========================
+   PAGE CONTENT
+========================= */
+
+.page-content {
+    padding: 30px;
+
+    max-width: 1200px;
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+    background: #fff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 8px;
+
+    padding: 24px;
+
+    margin-bottom: 20px;
+}
+
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+
+    font-size: 18px;
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+input[type="text"],
+input[type="file"] {
+    width: 100%;
+
+    padding: 10px 12px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 6px;
+
+    background: #fff;
+
+    font-size: 14px;
+}
+
+
+input[type="text"]:focus,
+input[type="file"]:focus {
+    outline: none;
+
+    border-color: #6b7280;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+    padding: 10px 18px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #111827;
+
+    color: #fff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+button:hover:not(:disabled) {
+    background: #374151;
+}
+
+
+button:disabled {
+    background: #9ca3af;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================
+   RESULT
+========================= */
+
+.result-card {
+    margin-top: 20px;
+}
+
+
+.result-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+}
+
+
+.result-header h2 {
+    margin: 0;
+}
+
+
+#resultCount {
+    font-size: 13px;
+
+    color: #6b7280;
+}
+
+
+textarea {
+    width: 100%;
+
+    min-height: 350px;
+
+    padding: 12px;
+
+    resize: vertical;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 6px;
+
+    background: #f9fafb;
+
+    font-family:
+        Consolas,
+        Monaco,
+        monospace;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 200px;
+    }
+
+    .header {
+        padding: 0 20px;
+    }
+
+    .page-content {
+        padding: 20px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .sidebar {
+        width: 180px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .menu-item {
+        font-size: 13px;
+    }
+
+    .page-content {
+        padding: 15px;
+    }
+
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard-header {
+    margin-bottom: 25px;
+}
+
+.dashboard-header h2 {
+    margin: 0 0 8px;
+
+    font-size: 24px;
+}
+
+.dashboard-header p {
+    margin: 0;
+
+    color: #6b7280;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   DISCLAIMER
+========================= */
+
+.disclaimer {
+    background: #f8fafc;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 8px;
+
+    padding: 20px;
+
+    margin-bottom: 30px;
+}
+
+
+.disclaimer-title {
+    font-size: 16px;
+
+    font-weight: 600;
+
+    margin-bottom: 10px;
+}
+
+
+.disclaimer-content p {
+    margin: 6px 0;
+
+    color: #4b5563;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+
+.disclaimer-note {
+    font-size: 13px !important;
+
+    color: #6b7280 !important;
+}
+
+
+/* =========================
+   TOOLS SECTION
+========================= */
+
+.tools-section {
+    margin-bottom: 30px;
+}
+
+
+.section-header {
+    margin-bottom: 15px;
+}
+
+
+.section-header h2 {
+    margin: 0 0 5px;
+
+    font-size: 18px;
+}
+
+
+.section-header p {
+    margin: 0;
+
+    color: #6b7280;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   TOOL GRID
+========================= */
+
+.tools-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(250px, 1fr)
+        );
+
+    gap: 15px;
+}
+
+
+/* =========================
+   TOOL CARD
+========================= */
+
+.tool-card {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 15px;
+
+    width: 100%;
+
+    padding: 20px;
+
+    text-align: left;
+
+    background: #fff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 8px;
+
+    color: #222;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        transform 0.15s ease;
+}
+
+
+.tool-card:hover {
+    border-color: #9ca3af;
+
+    box-shadow:
+        0 4px 12px
+        rgba(0, 0, 0, 0.08);
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================
+   TOOL ICON
+========================= */
+
+.tool-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 6px;
+
+    background: #f3f4f6;
+
+    color: #374151;
+
+    font-size: 18px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   TOOL INFO
+========================= */
+
+.tool-info h3 {
+    margin: 0 0 6px;
+
+    font-size: 15px;
+}
+
+
+.tool-info p {
+    margin: 0;
+
+    color: #6b7280;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================
+   TOOL DESCRIPTION
+========================= */
+
+.tool-description {
+    margin-top: 20px;
+}
+
+
+.description-header {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+
+.description-header h2 {
+    margin-top: 0;
+}
+
+
+.usage-section {
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #e5e7eb;
+}
+
+
+.usage-section h3 {
+    margin-top: 0;
+
+    font-size: 15px;
+}
+
+
+.usage-section ol {
+    margin: 10px 0 0;
+
+    padding-left: 22px;
+
+    color: #4b5563;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+}
+
+
+.usage-section li {
+    padding-left: 4px;
+}
+
+/* =========================
+   REQUEST TOOL
+========================= */
+
+.request-card {
+    max-width: 800px;
+}
+
+
+.request-textarea {
+    width: 100%;
+
+    min-height: 120px;
+
+    padding: 12px;
+
+    resize: vertical;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 6px;
+
+    background: #fff;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+.request-textarea:focus {
+    outline: none;
+
+    border-color: #6b7280;
+}
+
+
+.request-textarea::placeholder {
+    color: #9ca3af;
+}
