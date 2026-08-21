@@ -12,32 +12,76 @@ function renderExtractValue() {
             <h2>Extract Value</h2>
 
             <p class="description">
-                Upload a CSV file and extract distinct values
-                based on the specified key.
+                Extract distinct values from CSV data
+                or directly from text input.
             </p>
 
 
-            <!-- File Upload -->
+            <!-- =========================
+                 INPUT SOURCE
+            ========================== -->
 
             <div class="form-group">
 
-                <label for="csvFile">
-                    CSV File
+                <label>
+                    Input Source
                 </label>
 
-                <div class="file-upload">
+                <div class="source-selector">
 
-                    <input
-                        type="file"
-                        id="csvFile"
-                        accept=".csv,text/csv"
+                    <button
+                        type="button"
+                        class="source-button active"
+                        data-source="csv"
+                        id="csvSourceButton"
                     >
+                        CSV File
+                    </button>
 
-                    <div
-                        id="fileInfo"
-                        class="file-info"
+                    <button
+                        type="button"
+                        class="source-button"
+                        data-source="text"
+                        id="textSourceButton"
                     >
-                        No file selected
+                        Text Input
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 CSV INPUT
+            ========================== -->
+
+            <div
+                id="csvInputSection"
+                class="input-source-section"
+            >
+
+                <div class="form-group">
+
+                    <label for="csvFile">
+                        CSV File
+                    </label>
+
+                    <div class="file-upload">
+
+                        <input
+                            type="file"
+                            id="csvFile"
+                            accept=".csv,text/csv"
+                        >
+
+                        <div
+                            id="fileInfo"
+                            class="file-info"
+                        >
+                            No file selected
+                        </div>
+
                     </div>
 
                 </div>
@@ -45,7 +89,36 @@ function renderExtractValue() {
             </div>
 
 
-            <!-- Search Key -->
+            <!-- =========================
+                 TEXT INPUT
+            ========================== -->
+
+            <div
+                id="textInputSection"
+                class="input-source-section"
+                style="display: none;"
+            >
+
+                <div class="form-group">
+
+                    <label for="textInput">
+                        Input Text
+                    </label>
+
+                    <textarea
+                        id="textInput"
+                        class="input-textarea"
+                        placeholder="Paste your data here..."
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 SEARCH KEY
+            ========================== -->
 
             <div class="form-group">
 
@@ -61,14 +134,15 @@ function renderExtractValue() {
                 >
 
                 <small>
-                    Example:
-                    ecOrderCode
+                    Example: ecOrderCode
                 </small>
 
             </div>
 
 
-            <!-- Actions -->
+            <!-- =========================
+                 ACTIONS
+            ========================== -->
 
             <div class="actions">
 
@@ -76,7 +150,7 @@ function renderExtractValue() {
                     id="processButton"
                     disabled
                 >
-                    Process CSV
+                    Process
                 </button>
 
                 <button
@@ -91,13 +165,17 @@ function renderExtractValue() {
         </div>
 
 
-        <!-- Result -->
+        <!-- =========================
+             RESULT
+        ========================== -->
 
         <div class="card">
 
             <div class="result-header">
 
-                <h2>Result</h2>
+                <h2>
+                    Result
+                </h2>
 
                 <span id="resultCount">
                     0 result
@@ -146,11 +224,17 @@ function initExtractValue() {
 
     selectedCsvFile = null;
 
+    let inputSource = "csv";
+
+
     const csvFile =
         document.getElementById("csvFile");
 
     const searchKey =
         document.getElementById("searchKey");
+
+    const textInput =
+        document.getElementById("textInput");
 
     const processButton =
         document.getElementById("processButton");
@@ -164,69 +248,154 @@ function initExtractValue() {
     const downloadButton =
         document.getElementById("downloadButton");
 
+    const csvSourceButton =
+        document.getElementById("csvSourceButton");
+
+    const textSourceButton =
+        document.getElementById("textSourceButton");
+
+    const csvInputSection =
+        document.getElementById("csvInputSection");
+
+    const textInputSection =
+        document.getElementById("textInputSection");
+
 
     /*
-     * File selected
+     * Change input source
      */
 
-    csvFile.addEventListener("change", function () {
+    csvSourceButton.addEventListener(
+        "click",
+        function () {
 
-        const file = this.files[0];
+            inputSource = "csv";
 
-        if (!file) {
+            csvInputSection.style.display =
+                "block";
 
-            selectedCsvFile = null;
+            textInputSection.style.display =
+                "none";
 
-            updateExtractButton();
+            csvSourceButton.classList.add(
+                "active"
+            );
 
-            return;
-        }
-
-
-        /*
-         * CSV validation
-         */
-
-        const isCsv =
-            file.name
-                .toLowerCase()
-                .endsWith(".csv");
-
-
-        if (!isCsv) {
-
-            alert("Only CSV files are allowed.");
-
-            this.value = "";
-
-            selectedCsvFile = null;
+            textSourceButton.classList.remove(
+                "active"
+            );
 
             updateExtractButton();
 
-            return;
         }
+    );
 
 
-        selectedCsvFile = file;
+    textSourceButton.addEventListener(
+        "click",
+        function () {
+
+            inputSource = "text";
+
+            csvInputSection.style.display =
+                "none";
+
+            textInputSection.style.display =
+                "block";
+
+            csvSourceButton.classList.remove(
+                "active"
+            );
+
+            textSourceButton.classList.add(
+                "active"
+            );
+
+            updateExtractButton();
+
+        }
+    );
 
 
-        const fileInfo =
-            document.getElementById("fileInfo");
+    /*
+     * CSV file
+     */
+
+    csvFile.addEventListener(
+        "change",
+        function () {
+
+            const file = this.files[0];
 
 
-        const size =
-            formatFileSize(file.size);
+            if (!file) {
+
+                selectedCsvFile = null;
+
+                updateExtractButton();
+
+                return;
+
+            }
 
 
-        fileInfo.innerHTML = `
-            <strong>${escapeHtml(file.name)}</strong>
-            <span>${size}</span>
-        `;
+            const isCsv =
+                file.name
+                    .toLowerCase()
+                    .endsWith(".csv");
 
 
-        updateExtractButton();
+            if (!isCsv) {
 
-    });
+                alert(
+                    "Only CSV files are allowed."
+                );
+
+                this.value = "";
+
+                selectedCsvFile = null;
+
+                updateExtractButton();
+
+                return;
+
+            }
+
+
+            selectedCsvFile = file;
+
+
+            const fileInfo =
+                document.getElementById(
+                    "fileInfo"
+                );
+
+
+            fileInfo.innerHTML = `
+                <strong>
+                    ${escapeHtml(file.name)}
+                </strong>
+
+                <span>
+                    ${formatFileSize(file.size)}
+                </span>
+            `;
+
+
+            updateExtractButton();
+
+        }
+    );
+
+
+    /*
+     * Text input
+     */
+
+    textInput.addEventListener(
+        "input",
+        updateExtractButton
+    );
 
 
     /*
@@ -245,7 +414,13 @@ function initExtractValue() {
 
     processButton.addEventListener(
         "click",
-        processExtractValue
+        function () {
+
+            processExtractValue(
+                inputSource
+            );
+
+        }
     );
 
 
@@ -268,20 +443,30 @@ function initExtractValue() {
         async function () {
 
             const result =
-                document.getElementById("result");
+                document.getElementById(
+                    "result"
+                );
+
 
             if (!result.value) {
                 return;
             }
 
+
             await navigator.clipboard.writeText(
                 result.value
             );
 
-            copyButton.textContent = "Copied";
+
+            copyButton.textContent =
+                "Copied";
+
 
             setTimeout(() => {
-                copyButton.textContent = "Copy";
+
+                copyButton.textContent =
+                    "Copy";
+
             }, 1500);
 
         }
@@ -306,7 +491,10 @@ function initExtractValue() {
 function updateExtractButton() {
 
     const processButton =
-        document.getElementById("processButton");
+        document.getElementById(
+            "processButton"
+        );
+
 
     if (!processButton) {
         return;
@@ -314,13 +502,69 @@ function updateExtractButton() {
 
 
     const searchKey =
-        document.getElementById("searchKey");
+        document.getElementById(
+            "searchKey"
+        );
 
 
-    processButton.disabled =
-        !selectedCsvFile ||
-        !searchKey ||
-        !searchKey.value.trim();
+    const csvFile =
+        document.getElementById(
+            "csvFile"
+        );
+
+
+    const textInput =
+        document.getElementById(
+            "textInput"
+        );
+
+
+    const csvSourceButton =
+        document.getElementById(
+            "csvSourceButton"
+        );
+
+
+    if (!searchKey) {
+        processButton.disabled = true;
+        return;
+    }
+
+
+    const keyValid =
+        searchKey.value.trim().length > 0;
+
+
+    const csvSelected =
+        csvFile &&
+        csvFile.files.length > 0;
+
+
+    const textEntered =
+        textInput &&
+        textInput.value.trim().length > 0;
+
+
+    const usingCsv =
+        csvSourceButton &&
+        csvSourceButton.classList.contains(
+            "active"
+        );
+
+
+    if (usingCsv) {
+
+        processButton.disabled =
+            !csvSelected ||
+            !keyValid;
+
+    } else {
+
+        processButton.disabled =
+            !textEntered ||
+            !keyValid;
+
+    }
 
 }
 
@@ -328,16 +572,24 @@ function updateExtractButton() {
 /**
  * Process CSV
  */
-async function processExtractValue() {
+async function processExtractValue(
+    inputSource
+) {
 
     const result =
-        document.getElementById("result");
+        document.getElementById(
+            "result"
+        );
 
     const resultCount =
-        document.getElementById("resultCount");
+        document.getElementById(
+            "resultCount"
+        );
 
     const processButton =
-        document.getElementById("processButton");
+        document.getElementById(
+            "processButton"
+        );
 
     const key =
         document
@@ -346,7 +598,7 @@ async function processExtractValue() {
             .trim();
 
 
-    if (!selectedCsvFile || !key) {
+    if (!key) {
         return;
     }
 
@@ -365,9 +617,45 @@ async function processExtractValue() {
 
     try {
 
-        const text =
-            await selectedCsvFile.text();
+        let text;
 
+
+        /*
+         * CSV
+         */
+
+        if (inputSource === "csv") {
+
+            if (!selectedCsvFile) {
+                return;
+            }
+
+
+            text =
+                await selectedCsvFile.text();
+
+        }
+
+
+        /*
+         * Text
+         */
+
+        else {
+
+            text =
+                document
+                    .getElementById(
+                        "textInput"
+                    )
+                    .value;
+
+        }
+
+
+        /*
+         * Extract
+         */
 
         const values =
             extractDistinctValues(
@@ -386,12 +674,14 @@ async function processExtractValue() {
 
         document.getElementById(
             "copyButton"
-        ).disabled = values.length === 0;
+        ).disabled =
+            values.length === 0;
 
 
         document.getElementById(
             "downloadButton"
-        ).disabled = values.length === 0;
+        ).disabled =
+            values.length === 0;
 
 
     } catch (error) {
@@ -402,7 +692,7 @@ async function processExtractValue() {
             "Error";
 
         alert(
-            "Failed to process CSV."
+            "Failed to process input."
         );
 
     }
@@ -411,7 +701,8 @@ async function processExtractValue() {
     processButton.disabled = false;
 
     processButton.textContent =
-        "Process CSV";
+        "Process";
+
 
     updateExtractButton();
 
@@ -462,15 +753,15 @@ function extractDistinctValues(
 
         line =
             line.replace(/\\/g, "");
-
-
         /*
          * Remove double quote
          */
 
         line =
             line.replace(/"/g, "");
-
+        line =
+            line.replace(/ /g, "");
+            console.log(line)
 
         /*
          * Find key:
@@ -559,6 +850,9 @@ function clearExtractValue() {
     const searchKey =
         document.getElementById("searchKey");
 
+    const textInput =
+        document.getElementById("textInput");
+
     const result =
         document.getElementById("result");
 
@@ -573,10 +867,14 @@ function clearExtractValue() {
 
     searchKey.value = "";
 
+    textInput.value = "";
+
     result.value = "";
+
 
     resultCount.textContent =
         "0 result";
+
 
     fileInfo.textContent =
         "No file selected";
@@ -593,6 +891,31 @@ function clearExtractValue() {
 
 
     selectedCsvFile = null;
+
+
+    /*
+     * Reset source to CSV
+     */
+
+    document.getElementById(
+        "csvInputSection"
+    ).style.display = "block";
+
+
+    document.getElementById(
+        "textInputSection"
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "csvSourceButton"
+    ).classList.add("active");
+
+
+    document.getElementById(
+        "textSourceButton"
+    ).classList.remove("active");
+
 
     updateExtractButton();
 

@@ -13,7 +13,7 @@ dashboard: {
         <div class="dashboard-header">
 
             <h2>
-                CSV Utility Tool
+                Hand Utility Tool
             </h2>
 
             <p>
@@ -139,26 +139,25 @@ dashboard: {
                 </button>
 
 
-                <!-- Distinct -->
+                <!-- Next -->
 
                 <button
                     class="tool-card"
-                    data-tool="distinct"
+                    data-tool="next"
                 >
 
                     <div class="tool-icon">
-                        #
+                        +
                     </div>
 
                     <div class="tool-info">
 
                         <h3>
-                            Distinct
+                            Next
                         </h3>
 
                         <p>
-                            Remove duplicate values
-                            from CSV data.
+                            Next Tools
                         </p>
 
                     </div>
@@ -272,34 +271,92 @@ dashboard: {
         title: "Filter CSV",
 
         render: () => `
-            <div class="card">
+<div class="card construction-card">
 
-                <h2>Filter CSV</h2>
+    <div class="construction-icon">
+        🔧
+    </div>
 
-                <p class="description">
-                    This function is not available yet.
-                </p>
+    <h2>
+        Filter CSV
+    </h2>
 
-            </div>
+    <div class="construction-badge">
+        UNDER CONSTRUCTION
+    </div>
+
+    <p class="construction-description">
+        This tool is currently under development.
+        The feature will be available in a future update.
+    </p>
+
+    <div class="construction-progress">
+
+        <div class="progress-label">
+            <span>Development</span>
+            <span>In Progress</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-value"></div>
+        </div>
+
+    </div>
+
+    <p class="construction-note">
+        You can use the available tools while this
+        function is being developed.
+    </p>
+
+</div>
         `,
 
         init: null
     },
 
 
-    distinct: {
-        title: "Distinct",
+    next: {
+        title: "Next",
 
         render: () => `
-            <div class="card">
+<div class="card construction-card">
 
-                <h2>Distinct</h2>
+    <div class="construction-icon">
+        🔧
+    </div>
 
-                <p class="description">
-                    This function is not available yet.
-                </p>
+    <h2>
+        NEXT
+    </h2>
 
-            </div>
+    <div class="construction-badge">
+        UNDER CONSTRUCTION
+    </div>
+
+    <p class="construction-description">
+        This tool is currently under development.
+        The feature will be available in a future update.
+    </p>
+
+    <div class="construction-progress">
+
+        <div class="progress-label">
+            <span>Development</span>
+            <span>In Progress</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-value"></div>
+        </div>
+
+    </div>
+
+    <p class="construction-note">
+        You can use the available tools while this
+        function is being developed.
+    </p>
+
+</div>
         `,
 
         init: null
@@ -425,7 +482,28 @@ request: {
     }
 
 },
+gomPromotion: {
 
+    title: "Staff Promotion",
+
+    render: () =>
+        renderGomPromotion(),
+
+    init: () =>
+        initGomPromotion()
+
+},
+retrigger: {
+
+    title: "Retrigger",
+
+    render: () =>
+        renderRetrigger(),
+
+    init: () =>
+        initRetrigger()
+
+},
 };
 function initDashboard() {
 
@@ -467,19 +545,15 @@ function initDashboard() {
         },
 
 
-        distinct: {
+        next: {
 
-            title: "Distinct",
+            title: "Next",
 
             description:
-                "Find unique values from a CSV column and remove duplicate values.",
+                "The Next Function",
 
             steps: [
-                "Upload a CSV file.",
-                "Select or enter the column you want to process.",
-                "Run the Distinct function.",
-                "Duplicate values will be removed.",
-                "The unique values will be displayed as the result."
+                "Next Function Step"
             ]
 
         }

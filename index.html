@@ -7,7 +7,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>CSV Utility Tool</title>
+    <title>Hand Utility Tool</title>
 
     <link rel="stylesheet" href="css/style.css">
 
@@ -25,7 +25,7 @@
         <aside class="sidebar">
 
             <div class="logo">
-                CSV Utility
+                Hand Utility
             </div>
 
 
@@ -37,7 +37,17 @@
                     Dashboard
                 </a>
 
+                <div class="menu-section">
 
+    <div class="menu-title">
+        Graylog Tools
+    </div>
+
+                    <a href="#" class="menu-item" data-page="extract">
+                        Extract Value
+                    </a>
+
+</div>
                 <!-- CSV Tools -->
 
                 <div class="menu-section">
@@ -47,22 +57,38 @@
                     </div>
 
 
-                    <a href="#" class="menu-item" data-page="extract">
-                        Extract Value
-                    </a>
-
-
                     <a href="#" class="menu-item" data-page="filter">
                         Filter CSV
                     </a>
 
 
-                    <a href="#" class="menu-item" data-page="distinct">
-                        Distinct
-                    </a>
+
 
                 </div>
 
+<div class="menu-section">
+
+    <div class="menu-title">
+        Routine Tools
+    </div>
+
+    <a
+        href="#"
+        class="menu-item"
+        data-page="gomPromotion"
+    >
+        Staff Promotion
+    </a>
+
+    <a
+        href="#"
+        class="menu-item"
+        data-page="retrigger"
+    >
+        Retrigger
+    </a>
+
+</div>
 
                 <!-- Request -->
 
@@ -72,7 +98,9 @@
                         More
                     </div>
 
-
+                    <a href="#" class="menu-item" data-page="next">
+                        Next
+                    </a>
                     <a href="#" class="menu-item" data-page="request">
                         Request
                     </a>
@@ -120,7 +148,11 @@
     <!-- =========================
          JAVASCRIPT
     ========================== -->
-    <script src="js/tools/extractValue.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="js/tools/retrigger.js"></script>
+
+<script src="js/tools/extractValue.js"></script>
+<script src="js/tools/gomPromotion.js"></script>
 
     <script src="js/router.js"></script>
 

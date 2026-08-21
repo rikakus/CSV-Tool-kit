@@ -694,3 +694,409 @@ textarea {
 .request-textarea::placeholder {
     color: #9ca3af;
 }
+
+/* =========================
+   INPUT SOURCE
+========================= */
+
+.source-selector {
+    display: flex;
+
+    gap: 8px;
+}
+
+
+.source-button {
+    background: #f3f4f6;
+
+    color: #374151;
+
+    border: 1px solid #d1d5db;
+
+    padding: 9px 16px;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+
+    font-weight: 500;
+}
+
+
+.source-button:hover {
+    background: #e5e7eb;
+}
+
+
+.source-button.active {
+    background: #111827;
+
+    border-color: #111827;
+
+    color: #fff;
+}
+
+
+/* =========================
+   INPUT TEXT
+========================= */
+
+.input-textarea {
+    width: 100%;
+
+    min-height: 180px;
+
+    padding: 12px;
+
+    resize: vertical;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 6px;
+
+    background: #fff;
+
+    font-family:
+        Consolas,
+        Monaco,
+        monospace;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+.input-textarea:focus {
+    outline: none;
+
+    border-color: #6b7280;
+}
+/* =========================
+   GOM PROMOTION
+========================= */
+
+.gom-card {
+    max-width: 900px;
+}
+
+
+.gom-status {
+    margin-top: 20px;
+
+    padding: 12px;
+
+    border-radius: 6px;
+
+    background: #f3f4f6;
+
+    color: #4b5563;
+
+    font-size: 13px;
+
+    min-height: 20px;
+}
+
+/* =========================
+   UNDER CONSTRUCTION
+========================= */
+
+.construction-card {
+    max-width: 700px;
+
+    margin: 40px auto;
+
+    padding: 45px 40px;
+
+    text-align: center;
+}
+
+
+.construction-icon {
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f3f4f6;
+
+    font-size: 32px;
+}
+
+
+.construction-card h2 {
+    margin: 0 0 12px;
+
+    font-size: 24px;
+}
+
+
+.construction-badge {
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    margin-bottom: 20px;
+
+    border-radius: 20px;
+
+    background: #fef3c7;
+
+    color: #92400e;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+}
+
+
+.construction-description {
+    max-width: 500px;
+
+    margin: 0 auto;
+
+    color: #6b7280;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+
+.construction-progress {
+    max-width: 450px;
+
+    margin: 30px auto 0;
+
+    text-align: left;
+}
+
+
+.progress-label {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 8px;
+
+    font-size: 12px;
+
+    color: #6b7280;
+}
+
+
+.progress-label span:last-child {
+    font-weight: 600;
+
+    color: #374151;
+}
+
+
+.progress-bar {
+    width: 100%;
+
+    height: 8px;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    background: #e5e7eb;
+}
+
+
+.progress-value {
+    width: 45%;
+
+    height: 100%;
+
+    border-radius: 10px;
+
+    background: #374151;
+}
+
+
+.construction-note {
+    margin-top: 25px;
+
+    color: #9ca3af;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+/* =========================
+   RETRIGGER
+========================= */
+
+.retrigger-result {
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #e5e7eb;
+}
+
+
+.retrigger-result textarea {
+    width: 100%;
+
+    min-height: 220px;
+
+    padding: 12px;
+
+    resize: vertical;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 6px;
+
+    background: #f9fafb;
+
+    color: #111827;
+
+    font-family:
+        Consolas,
+        Monaco,
+        monospace;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+.validator-input {
+    width: 100%;
+
+    min-height: 260px;
+
+    padding: 12px;
+
+    box-sizing: border-box;
+
+    resize: vertical;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 6px;
+
+    font-family:
+        Consolas,
+        Monaco,
+        monospace;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+.validator-input:focus,
+.retrigger-result textarea:focus {
+    outline: none;
+
+    border-color: #6b7280;
+}
+
+
+/* =========================
+   VALIDATOR RESULT
+========================= */
+
+.validation-result {
+    margin-top: 20px;
+}
+
+
+.validation-summary {
+    display: flex;
+
+    gap: 15px;
+
+    margin-bottom: 12px;
+
+    padding: 12px;
+
+    background: #f3f4f6;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+}
+
+
+.validation-item {
+    margin-bottom: 10px;
+
+    padding: 14px;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+.validation-item.valid {
+    background: #f0fdf4;
+
+    border: 1px solid #bbf7d0;
+
+    color: #166534;
+}
+
+
+.validation-item.invalid {
+    background: #fef2f2;
+
+    border: 1px solid #fecaca;
+
+    color: #991b1b;
+}
+
+
+.validation-status {
+    margin-bottom: 4px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+}
+
+
+.validation-item ul {
+    margin: 8px 0 0;
+
+    padding-left: 20px;
+}
+
+
+.validation-error {
+    padding: 14px;
+
+    border-radius: 6px;
+
+    background: #fef2f2;
+
+    border: 1px solid #fecaca;
+
+    color: #991b1b;
+
+    font-size: 13px;
+}

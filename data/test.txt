@@ -1,0 +1,31 @@
+服务器	uqprod02-ec-ip-172-20-6-240.ap-northeast-1.compute.internal
+日志文件路径	/hmall/log/pnec-payment/pnec-payment-7c4d4ffbc9-lg926/pnec-payment-info.2026-08-20.0.log
+日志内容	2026-08-20 11:03:48.795 INFO 10 — org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1 com.panor.payment.app.service.impl.TspgPaymentServiceImpl : 35e84d1e-616d-4289-9579-c2971d73e498 tspg调用扣款接口失败，parentId:ZFDD612669465679810560 , orderId :612669465621090304
+ 	 
+服务器	uqprod02-ec-ip-172-20-15-230.ap-northeast-1.compute.internal
+日志文件路径	/hmall/log/pnec-payment/pnec-payment-7c4d4ffbc9-8xshb/pnec-payment-info.2026-08-20.0.log
+日志内容	2026-08-20 11:03:59.149 INFO 10 — org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1 com.panor.payment.app.service.impl.TspgPaymentServiceImpl : 7ae6fc5b-bbf3-4640-803f-51e1b9bb7086 tspg调用扣款接口失败，parentId:ZFDD613322707464060928 , orderId :613322593139859456
+ 	 
+服务器	uqprod02-ec-ip-172-20-6-240.ap-northeast-1.compute.internal
+日志文件路径	/hmall/log/pnec-payment/pnec-payment-7c4d4ffbc9-lg926/pnec-payment-info.2026-08-20.0.log
+日志内容	2026-08-20 11:04:19.620 INFO 10 — org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1 com.panor.payment.app.service.impl.TspgPaymentServiceImpl : 19b1e6e1-b5ee-43ad-9f18-e053dbd35c45 tspg调用扣款接口失败，parentId:ZFDD612586302022537216 , orderId :612586301913485312
+ 	 
+服务器	uqprod02-ec-ip-172-20-15-230.ap-northeast-1.compute.internal
+日志文件路径	/hmall/log/pnec-payment/pnec-payment-7c4d4ffbc9-8xshb/pnec-payment-info.2026-08-20.0.log
+日志内容	2026-08-20 11:04:34.506 INFO 10 — org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1 com.panor.payment.app.service.impl.TspgPaymentServiceImpl : 367e62ac-ec3e-462a-8980-ffcb89f3cbc4 tspg调用扣款接口失败，parentId:ZFDD612593382435500032 , orderId :612593382401945600
+ 	 
+服务器	uqprod02-ec-ip-172-20-6-240.ap-northeast-1.compute.internal
+日志文件路径	/hmall/log/pnec-payment/pnec-payment-7c4d4ffbc9-lg926/pnec-payment-info.2026-08-20.0.log
+日志内容	2026-08-20 11:04:50.429 INFO 10 — org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1 com.panor.payment.app.service.impl.TspgPaymentServiceImpl : 71faed92-d7f1-47d2-8ac7-cfad94908efb tspg调用扣款接口失败，parentId:ZFDD613315815954333696 , orderId :613315815862059008
+ 	 
+服务器	uqprod02-ec-ip-172-20-15-230.ap-northeast-1.compute.internal
+日志文件路径	/hmall/log/pnec-payment/pnec-payment-7c4d4ffbc9-8xshb/pnec-payment-info.2026-08-20.0.log
+日志内容	2026-08-20 11:05:18.265 INFO 10 — org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1 com.panor.payment.app.service.impl.TspgPaymentServiceImpl : 25fd9b8a-3ef8-4dfc-81e9-4b0f502687c8 tspg调用扣款接口失败，parentId:ZFDD612417109453144064 , orderId :612417109398618112
+ 	 
+服务器	uqprod02-ec-ip-172-20-6-240.ap-northeast-1.compute.internal
+日志文件路径	/hmall/log/pnec-payment/pnec-payment-7c4d4ffbc9-lg926/pnec-payment-info.2026-08-20.0.log
+日志内容	2026-08-20 11:05:53.394 INFO 10 — org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1 com.panor.payment.app.service.impl.TspgPaymentServiceImpl : 9cbac88d-b6d0-4799-8842-5e449a8c624c tspg调用扣款接口失败，parentId:ZFDD612425562854690816 , orderId :612425562766610432
+ 	 
+服务器	uqprod02-ec-ip-172-20-15-230.ap-northeast-1.compute.internal
+日志文件路径	/hmall/log/pnec-payment/pnec-payment-7c4d4ffbc9-8xshb/pnec-payment-info.2026-08-20.0.log
+日志内容	2026-08-20 11:05:56.179 INFO 10 — org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1 com.panor.payment.app.service.impl.TspgPaymentServiceImpl : baccf204-ae14-4b08-8c38-a205a0c8f1af tspg调用扣款接口失败，parentId:ZFDD613326181979316224 , orderId :613326181924790272
