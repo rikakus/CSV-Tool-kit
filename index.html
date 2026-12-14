@@ -1,163 +1,113 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
 
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Hand Utility Tool</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
 
-</head>
-
-
-<body>
-
+  <body>
     <div class="app">
-
-        <!-- =========================
+      <!-- =========================
              SIDEBAR
         ========================== -->
 
-        <aside class="sidebar">
+      <aside class="sidebar">
+        <div class="logo">Hand Utility</div>
 
-            <div class="logo">
-                Hand Utility
-            </div>
+        <nav class="menu">
+          <!-- Dashboard -->
 
+          <a href="#" class="menu-item active" data-page="dashboard">
+            Dashboard
+          </a>
 
-            <nav class="menu">
+          <div class="menu-section">
+            <div class="menu-title">Graylog Tools</div>
 
-                <!-- Dashboard -->
+            <a href="#" class="menu-item" data-page="extract">
+              Extract Value
+            </a>
+          </div>
+          <!-- CSV Tools -->
 
-                <a href="#" class="menu-item active" data-page="dashboard">
-                    Dashboard
-                </a>
+          <div class="menu-section">
+            <div class="menu-title">CSV Tools</div>
+            <a href="#" class="menu-item" data-page="compare"> Compare </a>
+            <a href="#" class="menu-item" data-page="csvToTable">
+              Filter CSV
+            </a>
+            <a href="#" class="menu-item" data-page="csvToExcel">
+              CSV to Excel
+            </a>
+          </div>
 
-                <div class="menu-section">
+          <div class="menu-section">
+            <div class="menu-title">Routine Tools</div>
 
-    <div class="menu-title">
-        Graylog Tools
-    </div>
+            <a href="#" class="menu-item" data-page="gomPromotion">
+              Staff Promotion
+            </a>
+            <a href="#" class="menu-item" data-page="SPU"> SPU Check </a>
+            <a href="#" class="menu-item" data-page="retrigger"> Retrigger </a>
+            <a href="#" class="menu-item" data-page="gom53791"> Gom 53791 </a>
+            <a href="#" class="menu-item" data-page="gom52432"> Gom 52432 </a>
+          </div>
 
-                    <a href="#" class="menu-item" data-page="extract">
-                        Extract Value
-                    </a>
+          <!-- Request -->
 
-</div>
-                <!-- CSV Tools -->
+          <div class="menu-section">
+            <div class="menu-title">More</div>
 
-                <div class="menu-section">
+            <a href="#" class="menu-item" data-page="next"> Next </a>
+            <a href="#" class="menu-item" data-page="request"> Request </a>
+          </div>
+        </nav>
+      </aside>
 
-                    <div class="menu-title">
-                        CSV Tools
-                    </div>
-
-
-                    <a href="#" class="menu-item" data-page="filter">
-                        Filter CSV
-                    </a>
-
-
-
-
-                </div>
-
-<div class="menu-section">
-
-    <div class="menu-title">
-        Routine Tools
-    </div>
-
-    <a
-        href="#"
-        class="menu-item"
-        data-page="gomPromotion"
-    >
-        Staff Promotion
-    </a>
-
-    <a
-        href="#"
-        class="menu-item"
-        data-page="retrigger"
-    >
-        Retrigger
-    </a>
-
-</div>
-
-                <!-- Request -->
-
-                <div class="menu-section">
-
-                    <div class="menu-title">
-                        More
-                    </div>
-
-                    <a href="#" class="menu-item" data-page="next">
-                        Next
-                    </a>
-                    <a href="#" class="menu-item" data-page="request">
-                        Request
-                    </a>
-
-                </div>
-
-            </nav>
-
-        </aside>
-
-
-        <!-- =========================
+      <!-- =========================
              MAIN CONTENT
         ========================== -->
 
-        <main class="main">
+      <main class="main">
+        <!-- Header -->
 
-            <!-- Header -->
+        <header class="header">
+          <h1 id="pageTitle">Dashboard</h1>
+        </header>
 
-            <header class="header">
+        <!-- Page Content -->
 
-                <h1 id="pageTitle">
-                    Dashboard
-                </h1>
-
-            </header>
-
-
-            <!-- Page Content -->
-
-            <section id="pageContent" class="page-content">
-
-                <!--
+        <section id="pageContent" class="page-content">
+          <!--
                     Content halaman akan
                     dimasukkan melalui JavaScript
                 -->
-
-            </section>
-
-        </main>
-
+        </section>
+      </main>
     </div>
-
 
     <!-- =========================
          JAVASCRIPT
     ========================== -->
-<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
-<script src="js/tools/retrigger.js"></script>
-
-<script src="js/tools/extractValue.js"></script>
-<script src="js/tools/gomPromotion.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/json-bigint@1.0.0/bigint.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="js/tools/retrigger.js"></script>
+    <script src="js/tools/csvToExcel.js"></script>
+    <script src="js/tools/extractValue.js"></script>
+    <script src="js/tools/gomPromotion.js"></script>
+    <script src="js/tools/compareData.js"></script>
+    <script src="js/tools/compare.js"></script>
+    <script src="js/tools/gom53791.js"></script>
+    <script src="js/tools/gom52432.js"></script>
+    <script src="js/tools/csvToTable.js"></script>
 
     <script src="js/router.js"></script>
 
     <script src="js/app.js"></script>
-
-</body>
-
+  </body>
 </html>

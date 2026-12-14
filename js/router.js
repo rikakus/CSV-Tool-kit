@@ -1,7 +1,5 @@
 const pages = {
-
-dashboard: {
-
+  dashboard: {
     title: "Dashboard",
 
     render: () => `
@@ -248,29 +246,22 @@ dashboard: {
     `,
 
     init: () => {
-
-        initDashboard();
-
-    }
-
-},
-
-
-    extract: {
-        title: "Extract Value",
-
-        render: () =>
-            renderExtractValue(),
-
-        init: () =>
-            initExtractValue()
+      initDashboard();
     },
+  },
 
+  extract: {
+    title: "Extract Value",
 
-    filter: {
-        title: "Filter CSV",
+    render: () => renderExtractValue(),
 
-        render: () => `
+    init: () => initExtractValue(),
+  },
+
+  filter: {
+    title: "Filter CSV",
+
+    render: () => `
 <div class="card construction-card">
 
     <div class="construction-icon">
@@ -311,14 +302,13 @@ dashboard: {
 </div>
         `,
 
-        init: null
-    },
+    init: null,
+  },
 
+  next: {
+    title: "Next",
 
-    next: {
-        title: "Next",
-
-        render: () => `
+    render: () => `
 <div class="card construction-card">
 
     <div class="construction-icon">
@@ -359,12 +349,10 @@ dashboard: {
 </div>
         `,
 
-        init: null
-    },
+    init: null,
+  },
 
-
-request: {
-
+  request: {
     title: "Request New Tool",
 
     render: () => `
@@ -476,401 +464,250 @@ request: {
     `,
 
     init: () => {
+      initToolRequest();
+    },
+  },
+  SPU: {
+    title: "check SPU comparision",
 
-        initToolRequest();
+    render: () => renderCompareData(),
 
-    }
-
-},
-gomPromotion: {
-
+    init: () => initCompareData(),
+  },
+  gomPromotion: {
     title: "Staff Promotion",
 
-    render: () =>
-        renderGomPromotion(),
+    render: () => renderGomPromotion(),
 
-    init: () =>
-        initGomPromotion()
+    init: () => initGomPromotion(),
+  },
 
-},
-retrigger: {
-
+  retrigger: {
     title: "Retrigger",
 
-    render: () =>
-        renderRetrigger(),
+    render: () => renderRetrigger(),
 
-    init: () =>
-        initRetrigger()
+    init: () => initRetrigger(),
+  },
+  csvToExcel: {
+    title: "CSV to Excel",
 
-},
+    render: () => renderCsvToExcel(),
+
+    init: () => initCsvToExcel(),
+  },
+  compare: {
+    title: "Compare",
+
+    render: () => renderCompare(),
+
+    init: () => initCompare(),
+  },
+  gom53791: {
+    title: "Consignment status and line status update",
+
+    render: () => renderGom53791(),
+
+    init: () => initGom53791(),
+  },
+  gom52432: {
+    title: "Consignment update fail checking",
+
+    render: () => renderGOM52432(),
+
+    init: () => initGOM52432(),
+  },
+  csvToTable: {
+    title: "CSV Editor",
+
+    render: () => renderCSVTableEditor(),
+
+    init: () => initCSVTableEditor(),
+  },
 };
 function initDashboard() {
+  const descriptions = {
+    extract: {
+      title: "Extract Value",
 
-    const descriptions = {
+      description:
+        "Extract a specific value from CSV log data using a custom key. Duplicate values are automatically removed.",
 
-        extract: {
+      steps: [
+        "Upload a CSV file.",
+        "Enter the key you want to search for. For example: ecOrderCode.",
+        "Click Process CSV.",
+        "The tool will search for the specified key and extract its value.",
+        "Duplicate values will automatically be removed.",
+        "The result can be copied or downloaded as a text file.",
+      ],
+    },
 
-            title: "Extract Value",
+    filter: {
+      title: "Filter CSV",
 
-            description:
-                "Extract a specific value from CSV log data using a custom key. Duplicate values are automatically removed.",
+      description: "Filter CSV records based on specific values or conditions.",
 
-            steps: [
-                "Upload a CSV file.",
-                "Enter the key you want to search for. For example: ecOrderCode.",
-                "Click Process CSV.",
-                "The tool will search for the specified key and extract its value.",
-                "Duplicate values will automatically be removed.",
-                "The result can be copied or downloaded as a text file."
-            ]
+      steps: [
+        "Upload a CSV file.",
+        "Specify the column or condition you want to filter.",
+        "Run the filter.",
+        "Only matching records will be displayed.",
+      ],
+    },
 
-        },
+    next: {
+      title: "Next",
 
+      description: "The Next Function",
 
-        filter: {
+      steps: ["Next Function Step"],
+    },
+  };
 
-            title: "Filter CSV",
+  const toolCards = document.querySelectorAll(".tool-card");
 
-            description:
-                "Filter CSV records based on specific values or conditions.",
+  const description = document.getElementById("toolDescription");
 
-            steps: [
-                "Upload a CSV file.",
-                "Specify the column or condition you want to filter.",
-                "Run the filter.",
-                "Only matching records will be displayed."
-            ]
+  const descriptionTitle = document.getElementById("descriptionTitle");
 
-        },
+  const descriptionText = document.getElementById("descriptionText");
 
+  const descriptionSteps = document.getElementById("descriptionSteps");
 
-        next: {
+  const closeButton = document.getElementById("closeDescription");
 
-            title: "Next",
+  toolCards.forEach((card) => {
+    card.addEventListener("click", function () {
+      const tool = this.dataset.tool;
 
-            description:
-                "The Next Function",
+      const data = descriptions[tool];
 
-            steps: [
-                "Next Function Step"
-            ]
+      if (!data) {
+        return;
+      }
 
-        }
+      descriptionTitle.textContent = data.title;
 
-    };
+      descriptionText.textContent = data.description;
 
+      descriptionSteps.innerHTML = data.steps
+        .map((step) => `<li>${step}</li>`)
+        .join("");
 
-    const toolCards =
-        document.querySelectorAll(
-            ".tool-card"
-        );
+      description.style.display = "block";
 
-
-    const description =
-        document.getElementById(
-            "toolDescription"
-        );
-
-
-    const descriptionTitle =
-        document.getElementById(
-            "descriptionTitle"
-        );
-
-
-    const descriptionText =
-        document.getElementById(
-            "descriptionText"
-        );
-
-
-    const descriptionSteps =
-        document.getElementById(
-            "descriptionSteps"
-        );
-
-
-    const closeButton =
-        document.getElementById(
-            "closeDescription"
-        );
-
-
-    toolCards.forEach(card => {
-
-        card.addEventListener(
-            "click",
-            function () {
-
-                const tool =
-                    this.dataset.tool;
-
-
-                const data =
-                    descriptions[tool];
-
-
-                if (!data) {
-                    return;
-                }
-
-
-                descriptionTitle.textContent =
-                    data.title;
-
-
-                descriptionText.textContent =
-                    data.description;
-
-
-                descriptionSteps.innerHTML =
-                    data.steps
-                        .map(
-                            step =>
-                                `<li>${step}</li>`
-                        )
-                        .join("");
-
-
-                description.style.display =
-                    "block";
-
-
-                description.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-
-            }
-        );
-
+      description.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
     });
+  });
 
-
-    closeButton.addEventListener(
-        "click",
-        function () {
-
-            description.style.display =
-                "none";
-
-        }
-    );
-
+  closeButton.addEventListener("click", function () {
+    description.style.display = "none";
+  });
 }
 
 function initToolRequest() {
+  const submitButton = document.getElementById("submitToolRequest");
 
-    const submitButton =
-        document.getElementById(
-            "submitToolRequest"
-        );
+  const clearButton = document.getElementById("clearToolRequest");
 
-    const clearButton =
-        document.getElementById(
-            "clearToolRequest"
-        );
+  submitButton.addEventListener("click", function () {
+    const contact = document.getElementById("requestContact").value.trim();
 
+    const toolName = document.getElementById("requestToolName").value.trim();
 
-    submitButton.addEventListener(
-        "click",
-        function () {
+    const description = document
+      .getElementById("requestDescription")
+      .value.trim();
 
-            const contact =
-                document
-                    .getElementById(
-                        "requestContact"
-                    )
-                    .value
-                    .trim();
+    const expectedResult = document
+      .getElementById("requestExpectedResult")
+      .value.trim();
 
+    const request = {
+      contact,
 
-            const toolName =
-                document
-                    .getElementById(
-                        "requestToolName"
-                    )
-                    .value
-                    .trim();
+      toolName,
 
+      description,
 
-            const description =
-                document
-                    .getElementById(
-                        "requestDescription"
-                    )
-                    .value
-                    .trim();
+      expectedResult,
 
+      createdAt: new Date().toISOString(),
+    };
 
-            const expectedResult =
-                document
-                    .getElementById(
-                        "requestExpectedResult"
-                    )
-                    .value
-                    .trim();
+    console.log("=== NEW TOOL REQUEST ===");
 
+    console.log(request);
 
-            const request = {
+    alert("Request submitted. Check the browser console.");
+  });
 
-                contact,
+  clearButton.addEventListener("click", function () {
+    document.getElementById("requestContact").value = "";
 
-                toolName,
+    document.getElementById("requestToolName").value = "";
 
-                description,
+    document.getElementById("requestDescription").value = "";
 
-                expectedResult,
-
-                createdAt:
-                    new Date().toISOString()
-
-            };
-
-
-            console.log(
-                "=== NEW TOOL REQUEST ==="
-            );
-
-            console.log(request);
-
-
-            alert(
-                "Request submitted. Check the browser console."
-            );
-
-        }
-    );
-
-
-    clearButton.addEventListener(
-        "click",
-        function () {
-
-            document
-                .getElementById(
-                    "requestContact"
-                )
-                .value = "";
-
-
-            document
-                .getElementById(
-                    "requestToolName"
-                )
-                .value = "";
-
-
-            document
-                .getElementById(
-                    "requestDescription"
-                )
-                .value = "";
-
-
-            document
-                .getElementById(
-                    "requestExpectedResult"
-                )
-                .value = "";
-
-        }
-    );
-
+    document.getElementById("requestExpectedResult").value = "";
+  });
 }
 
 function loadPage(pageName) {
+  const page = pages[pageName];
 
-    const page =
-        pages[pageName];
+  if (!page) {
+    pageName = "dashboard";
+  }
 
+  const currentPage = pages[pageName];
 
-    if (!page) {
-        pageName = "dashboard";
-    }
+  /*
+   * Page title
+   */
 
+  document.getElementById("pageTitle").textContent = currentPage.title;
 
-    const currentPage =
-        pages[pageName];
+  /*
+   * Page content
+   */
 
+  document.getElementById("pageContent").innerHTML = currentPage.render();
 
-    /*
-     * Page title
-     */
+  /*
+   * Active menu
+   */
 
-    document.getElementById(
-        "pageTitle"
-    ).textContent =
-        currentPage.title;
+  document.querySelectorAll(".menu-item").forEach((item) => {
+    item.classList.toggle("active", item.dataset.page === pageName);
+  });
 
+  /*
+   * Initialize page
+   */
 
-    /*
-     * Page content
-     */
-
-    document.getElementById(
-        "pageContent"
-    ).innerHTML =
-        currentPage.render();
-
-
-    /*
-     * Active menu
-     */
-
-    document
-        .querySelectorAll(
-            ".menu-item"
-        )
-        .forEach(item => {
-
-            item.classList.toggle(
-                "active",
-                item.dataset.page === pageName
-            );
-
-        });
-
-
-    /*
-     * Initialize page
-     */
-
-    if (currentPage.init) {
-        currentPage.init();
-    }
-
+  if (currentPage.init) {
+    currentPage.init();
+  }
 }
 
+document.addEventListener("click", function (event) {
+  const menu = event.target.closest("[data-page]");
 
-document.addEventListener(
-    "click",
-    function (event) {
+  if (!menu) {
+    return;
+  }
 
-        const menu =
-            event.target.closest(
-                "[data-page]"
-            );
+  event.preventDefault();
 
+  const pageName = menu.dataset.page;
 
-        if (!menu) {
-            return;
-        }
-
-
-        event.preventDefault();
-
-
-        const pageName =
-            menu.dataset.page;
-
-
-        loadPage(pageName);
-
-    }
-);
-
+  loadPage(pageName);
+});
 
 // Initial page
 

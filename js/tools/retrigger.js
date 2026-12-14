@@ -4,14 +4,12 @@
 
 let retriggerCsvFile = null;
 
-
 /* =========================================================
    RENDER
    ========================================================= */
 
 function renderRetrigger() {
-
-    return `
+  return `
 
         <!-- =================================================
              RETRIGGER EXTRACT
@@ -132,11 +130,21 @@ function renderRetrigger() {
 
                 <div class="result-header">
 
+            <div class="result-actions">
                     <h3>Result</h3>
 
+                <button
+                    id="copyButton"
+                    class="button-secondary"
+                    disabled
+                >
+                    Copy
+                </button>
                     <span id="retriggerResultCount">
                         0 result
                     </span>
+            </div>
+
 
                 </div>
 
@@ -145,7 +153,16 @@ function renderRetrigger() {
                     readonly
                     placeholder="Result will appear here..."
                 ></textarea>
+                <div class="result-header">
 
+                    <h3>Order ID</h3>
+
+                </div>
+                <textarea
+                    id="retriggerResultId"
+                    readonly
+                    placeholder="Result will appear here..."
+                ></textarea>
             </div>
 
         </div>
@@ -207,966 +224,522 @@ function renderRetrigger() {
     `;
 }
 
-
 /* =========================================================
    INITIALIZE
    ========================================================= */
 
 function initRetrigger() {
+  retriggerCsvFile = null;
 
-    retriggerCsvFile = null;
+  const csvButton = document.getElementById("retriggerCsvButton");
 
+  const textButton = document.getElementById("retriggerTextButton");
 
-    const csvButton =
-        document.getElementById(
-            "retriggerCsvButton"
-        );
+  const csvSection = document.getElementById("retriggerCsvSection");
 
-    const textButton =
-        document.getElementById(
-            "retriggerTextButton"
-        );
+  const textSection = document.getElementById("retriggerTextSection");
+  const copyButton = document.getElementById("copyButton");
 
+  /*
+   * Copy
+   */
 
-    const csvSection =
-        document.getElementById(
-            "retriggerCsvSection"
-        );
+  copyButton.addEventListener("click", async function () {
+    const result = document.getElementById("retriggerResult");
 
-    const textSection =
-        document.getElementById(
-            "retriggerTextSection"
-        );
+    if (!result.value) {
+      return;
+    }
 
+    await navigator.clipboard.writeText(result.value);
 
-    /*
-     * CSV MODE
-     */
+    copyButton.textContent = "Copied";
 
-    csvButton.addEventListener(
-        "click",
-        function () {
+    setTimeout(() => {
+      copyButton.textContent = "Copy";
+    }, 1500);
+  });
 
-            csvSection.style.display =
-                "block";
+  /*
+   * CSV MODE
+   */
 
-            textSection.style.display =
-                "none";
+  csvButton.addEventListener("click", function () {
+    csvSection.style.display = "block";
 
+    textSection.style.display = "none";
 
-            csvButton.classList.add(
-                "active"
-            );
+    csvButton.classList.add("active");
 
-            textButton.classList.remove(
-                "active"
-            );
+    textButton.classList.remove("active");
 
+    updateRetriggerButton();
+  });
 
-            updateRetriggerButton();
+  /*
+   * TEXT MODE
+   */
 
-        }
-    );
+  textButton.addEventListener("click", function () {
+    csvSection.style.display = "none";
 
+    textSection.style.display = "block";
 
-    /*
-     * TEXT MODE
-     */
+    csvButton.classList.remove("active");
 
-    textButton.addEventListener(
-        "click",
-        function () {
+    textButton.classList.add("active");
 
-            csvSection.style.display =
-                "none";
+    updateRetriggerButton();
+  });
 
-            textSection.style.display =
-                "block";
+  /*
+   * FILE
+   */
 
+  document
+    .getElementById("retriggerCsvFile")
+    .addEventListener("change", function () {
+      const file = this.files[0];
 
-            csvButton.classList.remove(
-                "active"
-            );
+      if (!file) {
+        retriggerCsvFile = null;
 
-            textButton.classList.add(
-                "active"
-            );
+        updateRetriggerButton();
 
+        return;
+      }
 
-            updateRetriggerButton();
+      if (!file.name.toLowerCase().endsWith(".csv")) {
+        alert("Only CSV files are allowed.");
 
-        }
-    );
+        this.value = "";
 
+        retriggerCsvFile = null;
 
-    /*
-     * FILE
-     */
+        updateRetriggerButton();
 
-    document
-        .getElementById(
-            "retriggerCsvFile"
-        )
-        .addEventListener(
-            "change",
-            function () {
+        return;
+      }
 
-                const file =
-                    this.files[0];
+      retriggerCsvFile = file;
 
+      document.getElementById("retriggerFileInfo").textContent = file.name;
 
-                if (!file) {
+      updateRetriggerButton();
+    });
 
-                    retriggerCsvFile =
-                        null;
-
-                    updateRetriggerButton();
-
-                    return;
-
-                }
-
-
-                if (
-                    !file.name
-                        .toLowerCase()
-                        .endsWith(".csv")
-                ) {
-
-                    alert(
-                        "Only CSV files are allowed."
-                    );
-
-                    this.value = "";
-
-                    retriggerCsvFile =
-                        null;
-
-                    updateRetriggerButton();
-
-                    return;
-
-                }
-
-
-                retriggerCsvFile =
-                    file;
-
-
-                document.getElementById(
-                    "retriggerFileInfo"
-                ).textContent =
-                    file.name;
-
-
-                updateRetriggerButton();
-
-            }
-        );
-
-
-    /*
-     * TEXT
-     */
-
-    document
-        .getElementById(
-            "retriggerTextInput"
-        )
-        .addEventListener(
-            "input",
-            updateRetriggerButton
-        );
-
-
-    /*
-     * PROCESS
-     */
-
-    document
-        .getElementById(
-            "retriggerProcessButton"
-        )
-        .addEventListener(
-            "click",
-            processRetrigger
-        );
-
-
-    /*
-     * CLEAR
-     */
-
-    document
-        .getElementById(
-            "retriggerClearButton"
-        )
-        .addEventListener(
-            "click",
-            clearRetrigger
-        );
-
-
-    /*
-     * VALIDATOR
-     */
-
-    document
-        .getElementById(
-            "retriggerValidateButton"
-        )
-        .addEventListener(
-            "click",
-            validateRetriggerInput
-        );
-
-
-    /*
-     * VALIDATOR CLEAR
-     */
-
-    document
-        .getElementById(
-            "retriggerValidatorClearButton"
-        )
-        .addEventListener(
-            "click",
-            function () {
-
-                document.getElementById(
-                    "retriggerValidatorInput"
-                ).value = "";
-
-
-                document.getElementById(
-                    "retriggerValidationResult"
-                ).innerHTML = "";
-
-            }
-        );
-
+  /*
+   * TEXT
+   */
+
+  document
+    .getElementById("retriggerTextInput")
+    .addEventListener("input", updateRetriggerButton);
+
+  /*
+   * PROCESS
+   */
+
+  document
+    .getElementById("retriggerProcessButton")
+    .addEventListener("click", processRetrigger);
+
+  /*
+   * CLEAR
+   */
+
+  document
+    .getElementById("retriggerClearButton")
+    .addEventListener("click", clearRetrigger);
+  /*
+   * VALIDATOR
+   */
+
+  document
+    .getElementById("retriggerValidateButton")
+    .addEventListener("click", validateRetriggerInput);
+
+  /*
+   * VALIDATOR CLEAR
+   */
+
+  document
+    .getElementById("retriggerValidatorClearButton")
+    .addEventListener("click", function () {
+      document.getElementById("retriggerValidatorInput").value = "";
+
+      document.getElementById("retriggerValidationResult").innerHTML = "";
+    });
 }
-
 
 /* =========================================================
    BUTTON STATE
    ========================================================= */
 
 function updateRetriggerButton() {
+  const button = document.getElementById("retriggerProcessButton");
+  if (!button) {
+    return;
+  }
 
-    const button =
-        document.getElementById(
-            "retriggerProcessButton"
-        );
+  const csvMode = document
+    .getElementById("retriggerCsvButton")
+    .classList.contains("active");
 
+  const text = document.getElementById("retriggerTextInput").value.trim();
 
-    if (!button) {
-        return;
-    }
+  const valid = csvMode ? !!retriggerCsvFile : text.length > 0;
 
-
-    const csvMode =
-        document
-            .getElementById(
-                "retriggerCsvButton"
-            )
-            .classList
-            .contains("active");
-
-
-    const text =
-        document
-            .getElementById(
-                "retriggerTextInput"
-            )
-            .value
-            .trim();
-
-
-    const valid =
-        csvMode
-            ? !!retriggerCsvFile
-            : text.length > 0;
-
-
-    button.disabled =
-        !valid;
-
+  button.disabled = !valid;
 }
-
 
 /* =========================================================
    PROCESS
    ========================================================= */
 
 async function processRetrigger() {
+  const button = document.getElementById("retriggerProcessButton");
 
-    const button =
-        document.getElementById(
-            "retriggerProcessButton"
-        );
+  const result = document.getElementById("retriggerResult");
+  const resultId = document.getElementById("retriggerResultId");
 
+  const count = document.getElementById("retriggerResultCount");
+  document.getElementById("copyButton").disabled = false;
 
-    const result =
-        document.getElementById(
-            "retriggerResult"
-        );
+  const csvMode = document
+    .getElementById("retriggerCsvButton")
+    .classList.contains("active");
 
+  button.disabled = true;
 
-    const count =
-        document.getElementById(
-            "retriggerResultCount"
-        );
+  button.textContent = "Processing...";
 
+  try {
+    let text = "";
 
-    const csvMode =
-        document
-            .getElementById(
-                "retriggerCsvButton"
-            )
-            .classList
-            .contains("active");
-
-
-    button.disabled = true;
-
-    button.textContent =
-        "Processing...";
-
-
-    try {
-
-        let text = "";
-
-
-        if (csvMode) {
-
-            text =
-                await retriggerCsvFile.text();
-
-        } else {
-
-            text =
-                document
-                    .getElementById(
-                        "retriggerTextInput"
-                    )
-                    .value;
-
-        }
-
-
-        const records =
-            extractRetriggerRecords(
-                text
-            );
-
-
-        const output =
-            records
-                .map(
-                    record => {
-
-                        return (
-                            record.orderId
-                            + "\n"
-                            + record.json
-                        );
-
-                    }
-                )
-                .join("\n");
-
-
-        result.value =
-            output;
-
-
-        count.textContent =
-            `${records.length} result`;
-
-
-    } catch (error) {
-
-        console.error(
-            "Retrigger error:",
-            error
-        );
-
-
-        result.value = "";
-
-
-        count.textContent =
-            "Error";
-
-
-        alert(
-            error.message
-        );
-
+    if (csvMode) {
+      text = await retriggerCsvFile.text();
+    } else {
+      text = document.getElementById("retriggerTextInput").value;
     }
 
+    const records = extractRetriggerRecords(text);
 
-    button.textContent =
-        "Process";
+    const output = records
+      .map((record) => {
+        return record.orderId + "\n" + record.json;
+      })
+      .join("\n\n");
+    const outputId = records
+      .map((record) => {
+        return `"${record.orderId}"`;
+      })
+      .join(",\n");
+    result.value = output;
+    resultId.value = outputId;
+    count.textContent = `${records.length} result`;
+  } catch (error) {
+    console.error("Retrigger error:", error);
 
+    result.value = "";
 
-    updateRetriggerButton();
+    count.textContent = "Error";
 
+    alert(error.message);
+  }
+
+  button.textContent = "Process";
+
+  updateRetriggerButton();
 }
-
 
 /* =========================================================
    EXTRACT RETRIGGER RECORDS
    ========================================================= */
 
 function extractRetriggerRecords(text) {
+  const results = [];
 
-    const results = [];
+  /*
+   * First try to extract JSON objects
+   * directly from the raw text.
+   */
 
+  const candidates = findJsonObjects(text);
 
-    /*
-     * First try to extract JSON objects
-     * directly from the raw text.
-     */
+  for (const candidate of candidates) {
+    const json = normalizeJsonCandidate(candidate);
 
-    const candidates =
-        findJsonObjects(
-            text
-        );
-
-
-    for (
-        const candidate of candidates
-    ) {
-
-        const json =
-            normalizeJsonCandidate(
-                candidate
-            );
-
-
-        if (!json) {
-            continue;
-        }
-
-
-        if (
-            !isRetriggerJson(
-                json
-            )
-        ) {
-
-            continue;
-
-        }
-
-
-        let parsed;
-
-        try {
-
-            parsed =
-                JSON.parse(
-                    json
-                );
-
-        } catch {
-
-            continue;
-
-        }
-
-
-        const orderId =
-            extractOrderId(
-                parsed
-            );
-
-
-        /*
-         * Do not distinct.
-         */
-
-        results.push({
-
-            orderId,
-
-            json
-
-        });
-
+    if (!json) {
+      continue;
     }
 
+    if (!isRetriggerJson(json)) {
+      continue;
+    }
 
-    return results;
+    let parsed;
 
+    try {
+      parsed = JSON.parse(json);
+    } catch {
+      continue;
+    }
+
+    const orderId = extractOrderId(parsed);
+
+    /*
+     * Do not distinct.
+     */
+
+    results.push({
+      orderId,
+
+      json,
+    });
+  }
+
+  return results;
 }
-
 
 /* =========================================================
    FIND JSON OBJECTS
    ========================================================= */
 
 function findJsonObjects(text) {
+  const results = [];
 
-    const results = [];
+  let start = -1;
 
+  let depth = 0;
 
-    let start = -1;
+  let inString = false;
 
-    let depth = 0;
+  let escaped = false;
 
-    let inString = false;
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
 
-    let escaped = false;
+    /*
+     * STRING
+     */
 
+    if (inString) {
+      if (escaped) {
+        escaped = false;
 
-    for (
-        let i = 0;
-        i < text.length;
-        i++
-    ) {
+        continue;
+      }
 
-        const char =
-            text[i];
+      if (char === "\\") {
+        escaped = true;
 
+        continue;
+      }
 
-        /*
-         * STRING
-         */
+      if (char === '"') {
+        inString = false;
+      }
 
-        if (inString) {
-
-            if (escaped) {
-
-                escaped = false;
-
-                continue;
-
-            }
-
-
-            if (
-                char === "\\"
-            ) {
-
-                escaped = true;
-
-                continue;
-
-            }
-
-
-            if (
-                char === '"'
-            ) {
-
-                inString = false;
-
-            }
-
-
-            continue;
-
-        }
-
-
-        /*
-         * START STRING
-         */
-
-        if (
-            char === '"'
-        ) {
-
-            inString = true;
-
-            continue;
-
-        }
-
-
-        /*
-         * START OBJECT
-         */
-
-        if (
-            char === "{"
-        ) {
-
-            if (
-                depth === 0
-            ) {
-
-                start = i;
-
-            }
-
-            depth++;
-
-            continue;
-
-        }
-
-
-        /*
-         * END OBJECT
-         */
-
-        if (
-            char === "}"
-        ) {
-
-            if (
-                depth > 0
-            ) {
-
-                depth--;
-
-            }
-
-
-            if (
-                depth === 0 &&
-                start !== -1
-            ) {
-
-                results.push(
-                    text.slice(
-                        start,
-                        i + 1
-                    )
-                );
-
-
-                start = -1;
-
-            }
-
-        }
-
+      continue;
     }
 
+    /*
+     * START STRING
+     */
 
-    return results;
+    if (char === '"') {
+      inString = true;
 
+      continue;
+    }
+
+    /*
+     * START OBJECT
+     */
+
+    if (char === "{") {
+      if (depth === 0) {
+        start = i;
+      }
+
+      depth++;
+
+      continue;
+    }
+
+    /*
+     * END OBJECT
+     */
+
+    if (char === "}") {
+      if (depth > 0) {
+        depth--;
+      }
+
+      if (depth === 0 && start !== -1) {
+        results.push(text.slice(start, i + 1));
+
+        start = -1;
+      }
+    }
+  }
+
+  return results;
 }
-
 
 /* =========================================================
    NORMALIZE JSON
    ========================================================= */
 
-function normalizeJsonCandidate(
-    candidate
-) {
+function normalizeJsonCandidate(candidate) {
+  let value = candidate.trim();
 
-    let value =
-        candidate.trim();
+  /*
+   * Attempt #1
+   */
 
+  let parsed = tryParseJson(value);
 
-    /*
-     * Attempt #1
-     */
+  if (parsed) {
+    return JSON.stringify(parsed);
+  }
 
-    let parsed =
-        tryParseJson(
-            value
-        );
+  /*
+   * Attempt #2
+   *
+   * CSV escaped quote:
+   *
+   * "" -> "
+   */
 
+  value = value.replace(/""/g, '"');
 
-    if (parsed) {
+  parsed = tryParseJson(value);
 
-        return JSON.stringify(
-            parsed
-        );
+  if (parsed) {
+    return JSON.stringify(parsed);
+  }
 
-    }
+  /*
+   * Attempt #3
+   *
+   * Escaped quote:
+   *
+   * \" -> "
+   */
 
+  value = value.replace(/\\"/g, '"');
 
-    /*
-     * Attempt #2
-     *
-     * CSV escaped quote:
-     *
-     * "" -> "
-     */
+  parsed = tryParseJson(value);
 
-    value =
-        value.replace(
-            /""/g,
-            '"'
-        );
+  if (parsed) {
+    return JSON.stringify(parsed);
+  }
 
+  /*
+   * Attempt #4
+   *
+   * CSV quote + escaped quote.
+   */
 
-    parsed =
-        tryParseJson(
-            value
-        );
+  value = value.replace(/""/g, '"').replace(/\\"/g, '"');
 
+  parsed = tryParseJson(value);
 
-    if (parsed) {
+  if (parsed) {
+    return JSON.stringify(parsed);
+  }
 
-        return JSON.stringify(
-            parsed
-        );
-
-    }
-
-
-    /*
-     * Attempt #3
-     *
-     * Escaped quote:
-     *
-     * \" -> "
-     */
-
-    value =
-        value.replace(
-            /\\"/g,
-            '"'
-        );
-
-
-    parsed =
-        tryParseJson(
-            value
-        );
-
-
-    if (parsed) {
-
-        return JSON.stringify(
-            parsed
-        );
-
-    }
-
-
-    /*
-     * Attempt #4
-     *
-     * CSV quote + escaped quote.
-     */
-
-    value =
-        value
-            .replace(
-                /""/g,
-                '"'
-            )
-            .replace(
-                /\\"/g,
-                '"'
-            );
-
-
-    parsed =
-        tryParseJson(
-            value
-        );
-
-
-    if (parsed) {
-
-        return JSON.stringify(
-            parsed
-        );
-
-    }
-
-
-    return null;
-
+  return null;
 }
-
 
 /* =========================================================
    SAFE JSON PARSE
    ========================================================= */
 
-function tryParseJson(
-    value
-) {
-
-    try {
-
-        return JSON.parse(
-            value
-        );
-
-    } catch {
-
-        return null;
-
-    }
-
+function tryParseJson(value) {
+  try {
+    return JSON.parse(value);
+  } catch {
+    return null;
+  }
 }
-
 
 /* =========================================================
    CHECK RETRIGGER JSON
    ========================================================= */
 
-function isRetriggerJson(
-    jsonText
-) {
+function isRetriggerJson(jsonText) {
+  let json;
 
-    let json;
+  try {
+    json = JSON.parse(jsonText);
+  } catch {
+    return false;
+  }
 
+  if (!json || typeof json !== "object" || Array.isArray(json)) {
+    return false;
+  }
 
-    try {
+  const required = [
+    "dataJson",
+    "instanceName",
+    "operationType",
+    "retryCount",
+    "sendDate",
+    "tenantId",
+    "topicCode",
+    "traceId",
+  ];
 
-        json =
-            JSON.parse(
-                jsonText
-            );
-
-    } catch {
-
-        return false;
-
-    }
-
-
-    if (
-        !json ||
-        typeof json !== "object" ||
-        Array.isArray(json)
-    ) {
-
-        return false;
-
-    }
-
-
-    const required = [
-
-        "dataJson",
-        "instanceName",
-        "operationType",
-        "retryCount",
-        "sendDate",
-        "tenantId",
-        "topicCode",
-        "traceId"
-
-    ];
-
-
-    return required.every(
-        key =>
-            Object.prototype
-                .hasOwnProperty
-                .call(
-                    json,
-                    key
-                )
-    );
-
+  return required.every((key) =>
+    Object.prototype.hasOwnProperty.call(json, key),
+  );
 }
-
 
 /* =========================================================
    EXTRACT ORDER ID
    ========================================================= */
 
-function extractOrderId(
-    json
-) {
+function extractOrderId(json) {
+  if (typeof json?.dataJson !== "string") {
+    return "";
+  }
 
-    if (
-        typeof json.dataJson !==
-        "string"
-    ) {
+  let raw = json.dataJson;
 
-        return "";
+  // Handle doubled quotes.
+  raw = raw.replace(/""/g, '"');
 
+  // Convert orderId numeric value into a JSON string.
+  raw = raw.replace(/("orderId"\s*:\s*)(\d+)/, '$1"$2"');
+
+  try {
+    const data = JSON.parse(raw);
+
+    if (data?.orderId === undefined || data?.orderId === null) {
+      return "";
     }
 
-
-    let data;
-
-
-    try {
-
-        data =
-            JSON.parse(
-                json.dataJson
-            );
-
-    } catch {
-
-        /*
-         * dataJson may still contain
-         * doubled quotes.
-         */
-
-        try {
-
-            data =
-                JSON.parse(
-                    json.dataJson
-                        .replace(
-                            /""/g,
-                            '"'
-                        )
-                );
-
-            } catch {
-
-                return "";
-
-            }
-
-    }
-
-
-    if (
-        data.orderId === undefined ||
-        data.orderId === null
-    ) {
-
-        return "";
-
-    }
-
-
-    return String(
-        data.orderId
-    );
-
+    return String(data.orderId);
+  } catch {
+    return "";
+  }
 }
-
 
 /* =========================================================
    VALIDATOR
    ========================================================= */
 
 function validateRetriggerInput() {
+  const input = document.getElementById("retriggerValidatorInput").value.trim();
 
-    const input =
-        document
-            .getElementById(
-                "retriggerValidatorInput"
-            )
-            .value
-            .trim();
+  const result = document.getElementById("retriggerValidationResult");
 
-
-    const result =
-        document
-            .getElementById(
-                "retriggerValidationResult"
-            );
-
-
-    if (!input) {
-
-        result.innerHTML = `
+  if (!input) {
+    result.innerHTML = `
 
             <div class="validation-error">
 
@@ -1176,70 +749,35 @@ function validateRetriggerInput() {
 
         `;
 
-        return;
+    return;
+  }
 
+  try {
+    const records = extractValidatorRecords(input);
+
+    if (records.length === 0) {
+      throw new Error("No Retrigger JSON found.");
     }
 
+    let valid = 0;
 
-    try {
+    let invalid = 0;
 
-        const records =
-            extractValidatorRecords(
-                input
-            );
+    const html = records
+      .map((record, index) => {
+        const validation = validateRetriggerObject(record);
 
-
-        if (
-            records.length === 0
-        ) {
-
-            throw new Error(
-                "No Retrigger JSON found."
-            );
-
+        if (validation.valid) {
+          valid++;
+        } else {
+          invalid++;
         }
 
+        return renderValidatorResult(index + 1, validation);
+      })
+      .join("");
 
-        let valid = 0;
-
-        let invalid = 0;
-
-
-        const html =
-            records
-                .map(
-                    (record, index) => {
-
-                        const validation =
-                            validateRetriggerObject(
-                                record
-                            );
-
-
-                        if (
-                            validation.valid
-                        ) {
-
-                            valid++;
-
-                        } else {
-
-                            invalid++;
-
-                        }
-
-
-                        return renderValidatorResult(
-                            index + 1,
-                            validation
-                        );
-
-                    }
-                )
-                .join("");
-
-
-        result.innerHTML = `
+    result.innerHTML = `
 
             <div class="validation-summary">
 
@@ -1256,354 +794,187 @@ function validateRetriggerInput() {
             ${html}
 
         `;
-
-    } catch (error) {
-
-        result.innerHTML = `
+  } catch (error) {
+    result.innerHTML = `
 
             <div class="validation-error">
 
-                ${escapeHtml(
-                    error.message
-                )}
+                ${escapeHtml(error.message)}
 
             </div>
 
         `;
-
-    }
-
+  }
 }
-
 
 /* =========================================================
    VALIDATOR RECORD EXTRACTION
    ========================================================= */
 
-function extractValidatorRecords(
-    input
-) {
+function extractValidatorRecords(input) {
+  const results = [];
 
-    const results = [];
+  /*
+   * Find every JSON object.
+   */
 
+  const candidates = findJsonObjects(input);
 
-    /*
-     * Find every JSON object.
-     */
+  for (const candidate of candidates) {
+    const normalized = normalizeJsonCandidate(candidate);
 
-    const candidates =
-        findJsonObjects(
-            input
-        );
-
-
-    for (
-        const candidate of candidates
-    ) {
-
-        const normalized =
-            normalizeJsonCandidate(
-                candidate
-            );
-
-
-        if (!normalized) {
-            continue;
-        }
-
-
-        let parsed;
-
-        try {
-
-            parsed =
-                JSON.parse(
-                    normalized
-                );
-
-        } catch {
-
-            continue;
-
-        }
-
-
-        /*
-         * Only accept Retrigger JSON.
-         */
-
-        if (
-            isRetriggerObject(
-                parsed
-            )
-        ) {
-
-            results.push(
-                parsed
-            );
-
-        }
-
+    if (!normalized) {
+      continue;
     }
 
+    let parsed;
 
-    return results;
+    try {
+      parsed = JSON.parse(normalized);
+    } catch {
+      continue;
+    }
 
+    /*
+     * Only accept Retrigger JSON.
+     */
+
+    if (isRetriggerObject(parsed)) {
+      results.push(parsed);
+    }
+  }
+
+  return results;
 }
-
 
 /* =========================================================
    RETRIGGER OBJECT CHECK
    ========================================================= */
 
-function isRetriggerObject(
-    json
-) {
+function isRetriggerObject(json) {
+  if (!json || typeof json !== "object") {
+    return false;
+  }
 
-    if (
-        !json ||
-        typeof json !== "object"
-    ) {
+  const required = [
+    "dataJson",
+    "instanceName",
+    "operationType",
+    "retryCount",
+    "sendDate",
+    "tenantId",
+    "topicCode",
+    "traceId",
+  ];
 
-        return false;
-
-    }
-
-
-    const required = [
-
-        "dataJson",
-        "instanceName",
-        "operationType",
-        "retryCount",
-        "sendDate",
-        "tenantId",
-        "topicCode",
-        "traceId"
-
-    ];
-
-
-    return required.every(
-        key =>
-            Object.prototype
-                .hasOwnProperty
-                .call(
-                    json,
-                    key
-                )
-    );
-
+  return required.every((key) =>
+    Object.prototype.hasOwnProperty.call(json, key),
+  );
 }
-
 
 /* =========================================================
    VALIDATE OBJECT
    ========================================================= */
 
-function validateRetriggerObject(
-    json
-) {
+function validateRetriggerObject(json) {
+  const errors = [];
 
-    const errors = [];
+  const fields = {
+    dataJson: "string",
 
+    instanceName: "string",
 
-    const fields = {
+    operationType: "string",
 
-        dataJson: "string",
+    retryCount: "number",
 
-        instanceName: "string",
+    sendDate: "number",
 
-        operationType: "string",
+    tenantId: "number",
 
-        retryCount: "number",
+    topicCode: "string",
 
-        sendDate: "number",
+    traceId: "string",
+  };
 
-        tenantId: "number",
+  /*
+   * Top level
+   */
 
-        topicCode: "string",
+  for (const [field, type] of Object.entries(fields)) {
+    if (!Object.prototype.hasOwnProperty.call(json, field)) {
+      errors.push(`Missing field: ${field}`);
 
-        traceId: "string"
-
-    };
-
-
-    /*
-     * Top level
-     */
-
-    for (
-        const [field, type]
-        of Object.entries(fields)
-    ) {
-
-        if (
-            !Object.prototype
-                .hasOwnProperty
-                .call(
-                    json,
-                    field
-                )
-        ) {
-
-            errors.push(
-                `Missing field: ${field}`
-            );
-
-            continue;
-
-        }
-
-
-        if (
-            typeof json[field] !==
-            type
-        ) {
-
-            errors.push(
-                `${field} must be ${type}`
-            );
-
-        }
-
+      continue;
     }
 
+    if (typeof json[field] !== type) {
+      errors.push(`${field} must be ${type}`);
+    }
+  }
 
-    /*
-     * dataJson
-     */
+  /*
+   * dataJson
+   */
 
-    if (
-        typeof json.dataJson ===
-        "string"
-    ) {
+  if (typeof json.dataJson === "string") {
+    let data;
 
-        let data;
+    try {
+      data = JSON.parse(json.dataJson);
+    } catch {
+      try {
+        data = JSON.parse(json.dataJson.replace(/""/g, '"'));
+      } catch {
+        errors.push("dataJson is not valid JSON");
 
-
-        try {
-
-            data =
-                JSON.parse(
-                    json.dataJson
-                );
-
-        } catch {
-
-            try {
-
-                data =
-                    JSON.parse(
-                        json.dataJson
-                            .replace(
-                                /""/g,
-                                '"'
-                            )
-                    );
-
-            } catch {
-
-                errors.push(
-                    "dataJson is not valid JSON"
-                );
-
-
-                data = null;
-
-            }
-
-        }
-
-
-        if (data) {
-
-            const dataFields = {
-
-                totalAmount: "number",
-
-                orderId: "number",
-
-                saleChannel: "string",
-
-                paymentWay: "string",
-
-                userId: "number",
-
-                parentId: "string"
-
-            };
-
-
-            for (
-                const [field, type]
-                of Object.entries(
-                    dataFields
-                )
-            ) {
-
-                if (
-                    !Object.prototype
-                        .hasOwnProperty
-                        .call(
-                            data,
-                            field
-                        )
-                ) {
-
-                    errors.push(
-                        `dataJson missing field: ${field}`
-                    );
-
-                    continue;
-
-                }
-
-
-                if (
-                    typeof data[field] !==
-                    type
-                ) {
-
-                    errors.push(
-                        `dataJson.${field} must be ${type}`
-                    );
-
-                }
-
-            }
-
-        }
-
+        data = null;
+      }
     }
 
+    if (data) {
+      const dataFields = {
+        totalAmount: "number",
 
-    return {
+        orderId: "number",
 
-        valid:
-            errors.length === 0,
+        saleChannel: "string",
 
-        errors
+        paymentWay: "string",
 
-    };
+        userId: "number",
 
+        parentId: "string",
+      };
+
+      for (const [field, type] of Object.entries(dataFields)) {
+        if (!Object.prototype.hasOwnProperty.call(data, field)) {
+          errors.push(`dataJson missing field: ${field}`);
+
+          continue;
+        }
+
+        if (typeof data[field] !== type) {
+          errors.push(`dataJson.${field} must be ${type}`);
+        }
+      }
+    }
+  }
+
+  return {
+    valid: errors.length === 0,
+
+    errors,
+  };
 }
-
 
 /* =========================================================
    VALIDATOR RESULT
    ========================================================= */
 
-function renderValidatorResult(
-    index,
-    validation
-) {
-
-    if (
-        validation.valid
-    ) {
-
-        return `
+function renderValidatorResult(index, validation) {
+  if (validation.valid) {
+    return `
 
             <div class="validation-item valid">
 
@@ -1617,11 +988,9 @@ function renderValidatorResult(
             </div>
 
         `;
+  }
 
-    }
-
-
-    return `
+  return `
 
         <div class="validation-item invalid">
 
@@ -1634,105 +1003,57 @@ function renderValidatorResult(
             <ul>
 
                 ${validation.errors
-                    .map(
-                        error =>
-                            `
+                  .map(
+                    (error) =>
+                      `
                             <li>
-                                ${escapeHtml(
-                                    error
-                                )}
+                                ${escapeHtml(error)}
                             </li>
-                            `
-                    )
-                    .join("")}
+                            `,
+                  )
+                  .join("")}
 
             </ul>
 
         </div>
 
     `;
-
 }
-
 
 /* =========================================================
    CLEAR
    ========================================================= */
 
 function clearRetrigger() {
+  const file = document.getElementById("retriggerCsvFile");
 
-    const file =
-        document.getElementById(
-            "retriggerCsvFile"
-        );
+  if (file) {
+    file.value = "";
+  }
 
+  document.getElementById("retriggerTextInput").value = "";
 
-    if (file) {
+  document.getElementById("retriggerResult").value = "";
+  document.getElementById("retriggerResultId").value = "";
 
-        file.value = "";
+  document.getElementById("retriggerResultCount").textContent = "0 result";
 
-    }
+  document.getElementById("retriggerFileInfo").textContent = "No file selected";
+  document.getElementById("copyButton").disabled = true;
+  retriggerCsvFile = null;
 
-
-    document.getElementById(
-        "retriggerTextInput"
-    ).value = "";
-
-
-    document.getElementById(
-        "retriggerResult"
-    ).value = "";
-
-
-    document.getElementById(
-        "retriggerResultCount"
-    ).textContent =
-        "0 result";
-
-
-    document.getElementById(
-        "retriggerFileInfo"
-    ).textContent =
-        "No file selected";
-
-
-    retriggerCsvFile =
-        null;
-
-
-    updateRetriggerButton();
-
+  updateRetriggerButton();
 }
-
 
 /* =========================================================
    ESCAPE HTML
    ========================================================= */
 
-function escapeHtml(
-    value
-) {
-
-    return String(value)
-        .replace(
-            /&/g,
-            "&amp;"
-        )
-        .replace(
-            /</g,
-            "&lt;"
-        )
-        .replace(
-            />/g,
-            "&gt;"
-        )
-        .replace(
-            /"/g,
-            "&quot;"
-        )
-        .replace(
-            /'/g,
-            "&#039;"
-        );
-
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 }
